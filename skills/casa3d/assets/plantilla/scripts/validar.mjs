@@ -30,7 +30,9 @@ let raw;
 try {
   raw = JSON.parse(fs.readFileSync(file, 'utf8'));
 } catch (e) {
-  console.log(`✖ No se pudo leer ${file}: ${e.message}`);
+  console.log(e.code === 'ENOENT'
+    ? `✖ Todavía no existe ${path.relative(root, file)}. Escríbelo con el formato de references/formato-plano.md (skill casa3d); mientras tanto la página muestra la casa de ejemplo.`
+    : `✖ No se pudo leer ${path.relative(root, file)}: ${e.message}`);
   process.exit(1);
 }
 
