@@ -1,0 +1,22 @@
+{
+  "name": "mi-casa",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "node scripts/check.mjs",
+    "validar": "node scripts/validar.mjs",
+    "fotos": "node scripts/preparar-fotos.mjs"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "heic-convert": "^2.1.0",
+    "playwright-core": "^1.65.2",
+    "vite": "^8.4.2"
+  }
+}

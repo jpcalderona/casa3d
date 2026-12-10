@@ -1,0 +1,1 @@
+Aquí se guardan plano.json (el plano actual), plano-inicial.json (el armado con el croquis y las fotos) e historial/ (copias).

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plano 2D y modelo 3D</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 15 16 5l12 10v12H4z' fill='%23b4553a'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15 16 5l12 10v12H4z" /></svg>
+        <div>
+          <strong>Mi casa</strong>
+          <span>Plano editable y modelo 3D</span>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button role="tab" data-view="plan" class="active" aria-selected="true"><b>1</b> Plano 2D</button>
+        <button role="tab" data-view="3d" aria-selected="false"><b>2</b> Modelo 3D</button>
+        <button role="tab" data-view="split" aria-selected="false" title="Plano y 3D lado a lado: lo que cambies en el plano se ve en el 3D"><b>⧉</b> 2D + 3D</button>
+      </nav>
+      <div class="savebar">
+        <span id="save-status" class="save"></span>
+        <button id="btn-save" title="Guardar ahora y dejar una copia en data/historial (Ctrl+S)">Guardar</button>
+      </div>
+      <div class="topbar-right" id="hint">Clic: seleccionar · arrastra paredes y esquinas · rueda: zoom</div>
+    </header>
+
+    <main>
+      <section id="plan-view" class="view active" aria-label="Plano 2D">
+        <div class="stage" id="plan-stage">
+          <div class="zoom">
+            <button data-zoom="in" title="Acercar">+</button>
+            <button data-zoom="out" title="Alejar">−</button>
+            <button data-zoom="reset" title="Encuadrar">⤢</button>
+          </div>
+        </div>
+        <aside class="panel" id="plan-panel"></aside>
+      </section>
+
+      <section id="three-view" class="view" aria-label="Modelo 3D">
+        <div class="stage" id="three-stage">
+          <div class="bar3d">
+            <button data-cam="general">General</button>
+            <button data-cam="planta">Planta</button>
+            <button data-cam="fachada">Fachada</button>
+            <button data-build3d title="Volver a generar el 3D con el plano actual">↻ Generar 3D</button>
+            <span class="status-3d save"></span>
+          </div>
+        </div>
+        <aside class="panel" id="three-panel">
+          <h2>Modelo 3D <span class="tag">del plano</span></h2>
+          <p class="muted">Se genera con el plano 2D: muros, vanos, puertas, ventanas, pisos, techos y empotrados.</p>
+
+          <div class="build3d">
+            <button class="btn primary" data-build3d>↻ Generar 3D con el plano actual</button>
+            <label class="check"><input type="checkbox" id="chk-auto3d" checked /> Actualizar solo, junto con el plano 2D</label>
+            <div class="status-3d save"></div>
+          </div>
+
+          <h3>Altura</h3>
+          <div class="grid2">
+            <label for="ceiling-h">Piso a techo</label>
+            <span class="num"><input type="number" id="ceiling-h" step="0.01" min="2" max="6" /><span>m</span></span>
+          </div>
+
+          <h3>Vistas</h3>
+          <div class="btn-grid">
+            <button data-cam="general" class="active">General</button>
+            <button data-cam="planta">Planta</button>
+            <button data-cam="fachada">Fachada</button>
+          </div>
+
+          <h3>Recorrer ambientes</h3>
+          <div class="btn-list" id="room-buttons"></div>
+
+          <h3>Capas</h3>
+          <label class="check"><input type="checkbox" id="chk-ceil" /> Techos (cielo raso y losa)</label>
+          <label class="check"><input type="checkbox" id="chk-labels" checked /> Nombres de ambientes</label>
+
+          <div class="note">
+            Arrastra para girar · rueda para zoom · clic derecho para desplazar · <b>doble clic en un piso</b> para entrar al ambiente.<br/>
+            Pestaña <b>2D + 3D</b>: edita el plano y mira el 3D al lado.
+          </div>
+        </aside>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

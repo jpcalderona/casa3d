@@ -1,0 +1,1 @@
+Pon aquí el croquis y las fotos o videos de la propiedad (fotos/originales/). 'npm run fotos -- fotos/originales' crea versiones reducidas y hojas de contacto en fotos/vistas/.

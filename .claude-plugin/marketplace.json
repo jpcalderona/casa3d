@@ -1,0 +1,12 @@
+{
+  "name": "casa3d",
+  "owner": { "name": "jpcalderona" },
+  "plugins": [
+    {
+      "name": "casa3d",
+      "source": "./",
+      "description": "Plano 2D editable y modelo 3D de una casa a partir de un croquis y fotos.",
+      "version": "1.0.0"
+    }
+  ]
+}
