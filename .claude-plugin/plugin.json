@@ -2,9 +2,20 @@
   "name": "casa3d",
   "version": "1.0.0",
   "description": "Plano 2D editable y modelo 3D de una casa a partir de un croquis y fotos: paredes, vanos, puertas, ventanas, closets, guardado automático y servidor local.",
-  "author": { "name": "jpcalderona" },
+  "author": {
+    "name": "jpcalderona"
+  },
   "homepage": "https://github.com/jpcalderona/casa3d",
   "repository": "https://github.com/jpcalderona/casa3d",
   "license": "MIT",
-  "keywords": ["plano", "floor-plan", "3d", "threejs", "casa", "arquitectura", "remodelacion"]
+  "keywords": [
+    "plano",
+    "floor-plan",
+    "3d",
+    "threejs",
+    "casa",
+    "arquitectura",
+    "remodelacion"
+  ],
+  "icon": ".claude-plugin/icon.png"
 }
